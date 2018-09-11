@@ -22,4 +22,8 @@ for user in $(ps aux | grep -i "[l]oginwindow.app" | awk '{print $1}'); do
 done  
 ```
 
-You shouldn't use quotes around $execCmd, otherwise sudo treats it as a single path which maybe not true in general.
+You shouldn't use quotes around $execCmd, otherwise sudo treats it as a single path which maybe not true in general.  
+BTW if you need to find out active logged-in user, just use:  
+```
+stat -f%Su /dev/console
+```
